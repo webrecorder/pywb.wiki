@@ -104,13 +104,23 @@ Setting `output=json` will return each line as a proper JSON dictionary. (Defaul
 
 The `filter` param can be specified multiple times to filter by specific fields in the cdx index. Field names correspond to the fields returned in the JSON output. Filters can be specified as follows:
 
-`...coll-cdx?url=example.com/*&filter=mime:text/html&!status:200`
+ * `...coll-cdx?url=example.com/*&filter==mime:text/html&filter=!=status:200`
+  Return captures from example.com/* where mime is text/html and http status is not 200.
+* `...coll-cdx?url=example.com&matchType=domain&filter=~url:.*\.php$`
+  Return captures from the domain example.com which URL ends in `.php`.
 
-Return captures from example.com/* where mime is text/html and http status is not 200.
+The `!` modifier before `=status` indicates negation. The `=` and `~` modifiers are optional and specify exact resp. regular expression matches. The default (no specific modifier) is to filter whether the  query string is contained in the field value. Negation and exact/regex modifier may be combined, eg. `filter=!~text/.*`
 
-The `!` modified before `status` indicates negation. The `~` modifier can also be used to specify a regex
-instead of exact filter match. For example: `filter=~mime:text/.*` will match any CDX line where `mime` field
-matches the regex `text/.*`. Negation and regex modifier may be combined, eg. `filter=!~text/.*`
+The formal syntax is: `filter=<fieldname>:[!][=|~]<expression>` with the following modifiers:
+
+modifier(s)    | example                   | description
+---------------|---------------------------|---------------------------------------
+ (no modifier) | `filter=mime:html`        | field "mime" contains string "html"
+ `=`           | `filter==mime:text/html`  | exact match: field "mime" is "text/html"
+ `~`           | `filter=~mime:.*/html$`   | regex match: expression matches beginning of field "mime" (cf. [re.match](https://docs.python.org/3/library/re.html#re.match))
+ `!`           | `filter=!mime:html`       | field "mime" does not contain string "html"
+ `!=`          | `filter=!=mime:text/html` | field "mime" is not "text/html"
+ `!~`          | `filter=!~mime:.*/html`   | expression does not match beginning of field "mime"
 
 ### `fl`
 
