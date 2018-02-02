@@ -13,5 +13,9 @@ Several organizations run public services which use pywb that you may explore di
 
 * `CommonCrawl Index <http://index.commoncrawl.org>`_ uses pywb cdx-server to provide a bulk query index for CommonCrawl data
 
+* `InterPlanetary Wayback <https://github.com/oduwsdl/ipwb>`_ uses pywb's WARC parsing and indexing capabilities to integrate web archives with `IPFS <https://ipfs.io/>`_
+
+* `WAIL <https://github.com/n0tan3rd/wail>`_ (Electron) uses pywb as a replay engine for desktop-based web archiving
+
 
 *If you have another service that should be on this list, please do not hesitate to contact and it will be added!*
