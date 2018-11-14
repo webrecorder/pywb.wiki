@@ -1,3 +1,10 @@
+## The Proxy Mode documentation for pywb 2.x is now located at: https://pywb.readthedocs.io/en/latest/manual/configuring.html#http-s-proxy-mode 
+
+
+# Legacy Documentation 
+
+_The below documentation is from pywb 0.x release only!_
+
 In addition to replaying web archive content by rewriting urls to point to the archive (known as 'archival mode'), pywb also supports 'proxy mode' replay where pywb acts as a proxy server.
 Replay in proxy mode poses a few challenges, particularly with https support, as well as collection and date selection. This page lists the latest efforts for supporting proxy mode replay.
 
