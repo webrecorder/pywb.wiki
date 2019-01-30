@@ -109,7 +109,7 @@ The `filter` param can be specified multiple times to filter by specific fields 
 * `...coll-cdx?url=example.com&matchType=domain&filter=~url:.*\.php$`
   Return captures from the domain example.com which URL ends in `.php`.
 
-The `!` modifier before `=status` indicates negation. The `=` and `~` modifiers are optional and specify exact resp. regular expression matches. The default (no specific modifier) is to filter whether the  query string is contained in the field value. Negation and exact/regex modifier may be combined, eg. `filter=!~text/.*`
+The `!` modifier before `=status` indicates negation. The `=` and `~` modifiers are optional and specify exact resp. regular expression matches. The default (no specific modifier) is to filter whether the  query string is contained in the field value. Negation and exact/regex modifier may be combined, eg. `filter=!~mime:text/.*`
 
 The formal syntax is: `filter=[!][=|~]<fieldname>:<expression>` with the following modifiers:
 
