@@ -111,7 +111,7 @@ The `filter` param can be specified multiple times to filter by specific fields 
 
 The `!` modifier before `=status` indicates negation. The `=` and `~` modifiers are optional and specify exact resp. regular expression matches. The default (no specific modifier) is to filter whether the  query string is contained in the field value. Negation and exact/regex modifier may be combined, eg. `filter=!~text/.*`
 
-The formal syntax is: `filter=<fieldname>:[!][=|~]<expression>` with the following modifiers:
+The formal syntax is: `filter=[!][=|~]<fieldname>:<expression>` with the following modifiers:
 
 modifier(s)    | example                   | description
 ---------------|---------------------------|---------------------------------------
