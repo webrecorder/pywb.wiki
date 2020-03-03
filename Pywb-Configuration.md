@@ -12,7 +12,7 @@ By default, pywb expects the cdx files to be Sort-friendly URL Reordering Transf
 This is an ordering that transforms: `example.com` -> `com,example)/` to faciliate better search.
 It is recommended for future indexing, but is not required.
 
-Non-SURT ordered cdx indexs will work as well, but be sure to specify:
+Non-SURT ordered CDX indexes will work as well, but be sure to specify:
 
 `surt_ordered: False` in the [config.yaml](../blob/master/config.yaml)
 
